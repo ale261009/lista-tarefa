@@ -3,7 +3,27 @@ const button = document.getElementById('button')
 const display = document.getElementById('display')
 
 function inserirTarefa(){
-    display.innerHTML = input.value
+    let tarefa = input.value
+
+    if(tarefa == ''){
+         alert('Favor, insira uma ')
+    }
+
+    display.innerHTML += 
+    `<div class="tarefa">
+        ${tarefa}
+        <div>
+        <button class="delete">Deletar</button>
+        <button class="edit">Editar</button>
+        </div>
+    </div>`
+    input.value = ''
 }
 
 button.addEventListener("click", inserirTarefa)
+
+display.addEventListener("click", function(event){
+    if(event.target.classList.contains('delete')){
+        event.target.parentElement.parentElement.remove()
+    }
+})
